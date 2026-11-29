@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" role="img" aria-labelledby="title description">
+<title id="title">ShopLedger architecture</title>
+<desc id="description">The browser talks to the Express entry point and its four routers. The numbered steps show order placement from the browser through validation, pricing, ledger and inventory updates, and JSON persistence.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#507e86"/></marker>
+</defs>
+<rect width="1200" height="920" fill="#eef3f5"/>
+<rect x="0" y="0" width="1200" height="104" fill="#14333c"/>
+<text x="48" y="48" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff">ShopLedger architecture</text>
+<text x="48" y="78" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cbe3e6">Express routes, business modules, and the order placement path</text>
+<rect x="48" y="128" width="483" height="90" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<rect x="660" y="128" width="492" height="90" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<text x="68" y="162" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#23373f">Browser UI</text>
+<text x="68" y="190" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#23373f">public/index.html · js/app.js · css/style.css</text>
+<text x="680" y="162" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#23373f">server.js</text>
+<text x="680" y="190" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#23373f">Static UI, /api routers, printable invoice endpoint</text>
+<path d="M531 173H659" fill="none" stroke="#507e86" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="48" y="271" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#23373f">API routers and their main dependencies</text>
+<path d="M906 218V241H179V292" fill="none" stroke="#507e86" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M906 218V241H459V292" fill="none" stroke="#507e86" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M906 218V241H739V292" fill="none" stroke="#507e86" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M906 218V241H1019V292" fill="none" stroke="#507e86" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="293" width="264" height="206" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<text x="64" y="325" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#23373f">routes/products.js</text>
+<text x="64" y="352" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#44656c">Products and coupons</text>
+<text x="64" y="383" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/inventory.js</text>
+<text x="64" y="406" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/tax.js</text>
+<text x="64" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/coupons.js</text>
+<rect x="328" y="293" width="264" height="206" rx="12" fill="#e0f0ef" stroke="#cedcdf"/>
+<text x="344" y="325" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#23373f">routes/orders.js</text>
+<text x="344" y="352" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#44656c">Order creation and history</text>
+<text x="344" y="383" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/inventory.js</text>
+<text x="344" y="406" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/pricing.js → lib/tax.js</text>
+<text x="344" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/coupons.js</text>
+<text x="344" y="452" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/orders.js → lib/dates.js</text>
+<text x="344" y="475" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/ledger.js</text>
+<rect x="608" y="293" width="264" height="206" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<text x="624" y="325" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#23373f">routes/customers.js</text>
+<text x="624" y="352" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#44656c">Khata and settlements</text>
+<text x="624" y="383" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/ledger.js → lib/dates.js</text>
+<rect x="888" y="293" width="264" height="206" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<text x="904" y="325" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#23373f">routes/reports.js</text>
+<text x="904" y="352" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#44656c">GST audit and price preview</text>
+<text x="904" y="383" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/reports.js → lib/invoice.js</text>
+<text x="904" y="406" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/pricing.js → lib/tax.js</text>
+<text x="904" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#23373f">lib/coupons.js</text>
+<rect x="48" y="520" width="1104" height="84" rx="12" fill="#ffffff" stroke="#cedcdf"/>
+<text x="68" y="550" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#23373f">Shared components</text>
+<text x="68" y="577" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#23373f">lib/store.js ↔ data/db.json  ·  config.js supplies settings  ·  server.js and lib/reports.js use lib/invoice.js</text>
+<rect x="48" y="629" width="1104" height="253" rx="12" fill="#14333c" stroke="#14333c"/>
+<text x="68" y="664" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">How an order is placed</text>
+<circle cx="82" cy="698" r="12" fill="#bde9df"/>
+<text x="78" y="703" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14333c">1</text>
+<text x="106" y="704" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#ffffff">Browser sends POST /api/orders with item IDs and quantities.</text>
+<circle cx="82" cy="733" r="12" fill="#bde9df"/>
+<text x="78" y="738" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14333c">2</text>
+<text x="106" y="739" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#ffffff">Order router reads the store, resolves product data, checks sellable stock, and validates the coupon.</text>
+<circle cx="82" cy="768" r="12" fill="#bde9df"/>
+<text x="78" y="773" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14333c">3</text>
+<text x="106" y="774" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#ffffff">Pricing applies the coupon and calculates GST on each discounted line.</text>
+<circle cx="82" cy="803" r="12" fill="#bde9df"/>
+<text x="78" y="808" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14333c">4</text>
+<text x="106" y="809" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#ffffff">For Khata, the ledger checks the credit limit and debits the account. Inventory deducts physical stock.</text>
+<circle cx="82" cy="838" r="12" fill="#bde9df"/>
+<text x="78" y="843" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14333c">5</text>
+<text x="106" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#ffffff">Order router saves the order and audit entry through lib/store.js and returns HTTP 201.</text>
+</svg>
