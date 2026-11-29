@@ -28,27 +28,57 @@ test('checkout applies SAVE10 before GST and respects the discount cap', () => {
   }
 });
 
-test('CURRENT BEHAVIOUR: invoice #1002 discounts after tax and uses the fallback slab', () => {
-  const figures = invoice.computeInvoiceFigures(discounted);
-  assert.equal(figures.tax, 183.6);
-  assert.equal(figures.discount, 120.36);
-  assert.equal(figures.total, 1083.24);
-});
-
-test('CURRENT BEHAVIOUR: invoice #1004 ignores the SAVE10 cap', () => {
-  assert.equal(invoice.computeInvoiceFigures(capped).discount, 264.32);
-});
-
-test('CURRENT BEHAVIOUR: mixed HSN invoices use 18 percent and only #1008 reconciles', () => {
-  for (const order of [mixedRates, pending]) {
-    assert.deepEqual(invoice.computeInvoiceFigures(order).rows.map(row => row.gstPercent), [18, 18]);
-  }
-  const result = reports.getGstReconciliation({ orders });
-  assert.deepEqual(result.rows.filter(row => row.matched).map(row => row.orderId), [1008]);
-});
-
 test('#1008 reconciles when every line uses the 18 percent slab', () => {
   const figures = invoice.computeInvoiceFigures(highRate);
   assert.equal(figures.tax, 90);
   assert.equal(figures.total, 590);
+});
+
+test('invoice #1002 reports the discounted GST and amount billed', () => {
+  const figures = invoice.computeInvoiceFigures(discounted);
+  assert.deepEqual(
+    [figures.subtotal, figures.discount, figures.tax, figures.cgst, figures.sgst, figures.total],
+    [1020, 102, 45.9, 22.95, 22.95, 963.9]
+  );
+  assert.deepEqual(figures.rows.map(row => row.lineTax), [28.8, 17.1]);
+});
+
+test('invoice #1004 caps SAVE10 at ₹150 before calculating GST', () => {
+  const figures = invoice.computeInvoiceFigures(capped);
+  assert.equal(figures.discount, 150);
+  assert.equal(figures.tax, 104.5);
+  assert.equal(figures.total, 2194.5);
+});
+
+test('invoices use the correct slabs and reconcile all ticket orders', () => {
+  assert.deepEqual(invoice.computeInvoiceFigures(mixedRates).rows.map(row => row.gstPercent), [18, 5]);
+  assert.deepEqual(invoice.computeInvoiceFigures(pending).rows.map(row => row.gstPercent), [12, 5]);
+  const result = reports.getGstReconciliation({ orders });
+  assert.equal(result.totalChecked, orders.length);
+  assert.equal(result.mismatchCount, 0);
+});
+
+test('unknown HSN falls back while explicit zero percent GST is preserved', () => {
+  const figures = invoice.computeInvoiceFigures({
+    items: [item('unknown', 100), { ...item('1006', 100), gstRate: 0 }],
+    coupon: 'DIWALI20',
+  });
+  assert.deepEqual(figures.rows.map(row => row.gstPercent), [18, 0]);
+  assert.equal(figures.tax, 18);
+  assert.equal(figures.discount, 0);
+  assert.equal(figures.total, 218);
+});
+
+test('an order without items has zero amounts', () => {
+  assert.deepEqual(invoice.computeInvoiceFigures({ coupon: 'SAVE10' }), {
+    subtotal: 0, discount: 0, tax: 0, cgst: 0, sgst: 0, total: 0, rows: [],
+  });
+});
+
+test('the audit still flags a real difference from stored ledger amounts', () => {
+  const result = reports.getGstReconciliation({
+    orders: [{ ...discounted, total: discounted.total + 1 }],
+  });
+  assert.equal(result.mismatchCount, 1);
+  assert.equal(result.rows[0].delta, -1);
 });
